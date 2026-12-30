@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Shamshod Tohirov — Frontend dasturchi</title>
+    <meta name="claude:search" content="Shamshod Tohirovning frontend dasturchi portfoliosi: loyihalar, ko‘nikmalar, festival yutug‘i va aloqa. To‘q ko‘k fonli bir sahifali sayt.">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            color-scheme: dark;
+            --bg: #030813;
+            --glass: rgba(14, 30, 56, .75);
+            --text: #eef3fa;
+            --mute: #a5b6ce;
+            --blue: #209cf0;
+            --line: #1f3760
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px))
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font: 400 1rem/1.7 Manrope, system-ui, sans-serif;
+            overflow-wrap: anywhere
+        }
+        
+        #bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: .5
+        }
+        
+        .w {
+            width: min(68rem, 100% - 2rem);
+            margin-inline: auto;
+            position: relative
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: 'Exo 2', system-ui, sans-serif;
+            line-height: 1.15;
+            margin-bottom: .7rem
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 9vw, 5rem)
+        }
+        
+        h2 {
+            font-size: clamp(1.7rem, 5vw, 2.4rem);
+            margin-bottom: 1.5rem
+        }
+        
+        a {
+            color: var(--blue)
+        }
+        
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--text);
+            outline-offset: 3px
+        }
+        
+        .bar {
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+            background: var(--bg);
+            border-bottom: 1px solid var(--line)
+        }
+        
+        .bar .w {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: .8rem 0
+        }
+        
+        .brand {
+            font: 800 1.3rem 'Exo 2', sans-serif;
+            color: var(--text);
+            text-decoration: none
+        }
+        
+        .brand b {
+            color: var(--blue)
+        }
+        
+        nav {
+            display: flex;
+            gap: 1.6rem
+        }
+        
+        nav a {
+            color: var(--mute);
+            text-decoration: none;
+            font-weight: 600
+        }
+        
+        #mb {
+            display: none;
+            background: none;
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: .5rem;
+            padding: .35rem .9rem;
+            font: inherit
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 3rem 0
+        }
+        
+        .role {
+            color: var(--blue);
+            font: 600 1.3rem 'Exo 2', sans-serif
+        }
+        
+        img {
+            max-width: 100%;
+            display: block
+        }
+        
+        .logo {
+            width: 100%;
+            margin: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 4rem rgba(32, 156, 240, .35);
+            animation: fl 6s ease-in-out infinite
+        }
+        
+        @keyframes fl {
+            50% {
+                transform: translateY(-14px) rotate(1.5deg)
+            }
+        }
+        
+        .btn {
+            display: inline-block;
+            margin: 1.2rem .5rem 0 0;
+            padding: .7rem 1.3rem;
+            border: 1px solid var(--blue);
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 600
+        }
+        
+        .fill {
+            background: var(--blue);
+            color: var(--bg)
+        }
+        
+        section {
+            padding: 3.5rem 0
+        }
+        
+        .two {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem
+        }
+        
+        .card,
+        .box,
+        .main {
+            background: var(--glass);
+            border: 1px solid var(--line);
+            border-radius: 1rem;
+            padding: 1.25rem
+        }
+        
+        .main {
+            border-color: var(--blue);
+            margin-bottom: 1.5rem
+        }
+        
+        .card {
+            transition: transform .2s
+        }
+        
+        .card:hover {
+            transform: translateY(-6px)
+        }
+        
+        .card img,
+        .box img {
+            width: 100%;
+            border-radius: .6rem;
+            margin-bottom: 1rem;
+            aspect-ratio: 4/3;
+            object-fit: cover
+        }
+        
+        .tag {
+            font: 800 2.2rem 'Exo 2', sans-serif;
+            color: var(--blue)
+        }
+        
+        dl {
+            display: grid;
+            grid-template-columns: 8rem 1fr;
+            gap: .9rem
+        }
+        
+        dt {
+            color: var(--blue);
+            font-weight: 600
+        }
+        
+        p+p {
+            margin-top: .8rem
+        }
+        
+        footer {
+            position: relative;
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--mute)
+        }
+        
+        @media(max-width:46rem) {
+            .hero,
+            .two {
+                grid-template-columns: 1fr
+            }
+            .logo {
+                order: -1;
+                width: 70%
+            }
+            #mb {
+                display: block
+            }
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-top: .8rem
+            }
+            nav.open {
+                display: flex
+            }
+            dl {
+                grid-template-columns: 1fr;
+                gap: .2rem
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            .logo {
+                animation: none
+            }
+            html {
+                scroll-behavior: auto
+            }
+        }
+        
+        @media(max-width:46rem) {
+            body {
+                font-size: .93rem;
+                line-height: 1.55
+            }
+            .hero {
+                padding: 1.25rem 0;
+                gap: .8rem;
+                text-align: center
+            }
+            .logo {
+                width: 9.5rem;
+                animation: none
+            }
+            h1 {
+                font-size: 2.1rem
+            }
+            h2 {
+                font-size: 1.45rem;
+                margin-bottom: 1rem
+            }
+            h3 {
+                font-size: 1.05rem;
+                margin-bottom: .3rem
+            }
+            .role {
+                font-size: 1.05rem
+            }
+            .btn {
+                margin: .7rem .2rem 0;
+                padding: .5rem 1rem
+            }
+            section {
+                padding: 1.5rem 0
+            }
+            .two {
+                gap: .8rem
+            }
+            .card,
+            .box,
+            .main {
+                padding: .85rem;
+                border-radius: .8rem
+            }
+            .box img {
+                aspect-ratio: auto;
+                height: 9.5rem;
+                margin-bottom: .6rem
+            }
+            .tag {
+                font-size: 1.4rem
+            }
+            .box img[src="hackathon.jpg"] {
+                object-position: center 30%
+            }
+            .card {
+                display: grid;
+                grid-template-columns: 6.5rem minmax(0, 1fr);
+                column-gap: .8rem;
+                align-content: start
+            }
+            .card img {
+                grid-row: span 3;
+                aspect-ratio: 1;
+                object-position: left top;
+                margin: 0
+            }
+            .card a {
+                font-size: .82rem
+            }
+        }
+        
+        .big {
+            display: flex;
+            justify-content: center;
+            font: 800 14.5vw/1 'Exo 2', sans-serif;
+            color: var(--blue);
+            padding-top: 1rem;
+            position: relative;
+            overflow: hidden
+        }
+        
+        .big i {
+            font-style: normal;
+            animation: up .7s calc(var(--d)*.09s) both
+        }
+        
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(100%)
+            }
+        }
+        
+        .hero {
+            margin-top: -2vw
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            text-align: center
+        }
+        
+        .cert {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 1.5rem;
+            align-items: center
+        }
+        
+        .cert img {
+            border-radius: .5rem
+        }
+        
+        .road {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            border-top: 3px solid var(--blue)
+        }
+        
+        .road li {
+            position: relative;
+            padding-top: 1.4rem
+        }
+        
+        .road li::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 1rem var(--blue)
+        }
+        
+        .road b {
+            color: var(--blue)
+        }
+        
+        .sign {
+            position: relative;
+            text-align: center;
+            font: 800 13vw/1 'Exo 2', sans-serif;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--blue);
+            padding-top: 2rem
+        }
+        
+        .js .rv {
+            opacity: 0;
+            translate: 0 2rem;
+            transition: opacity .6s, translate .6s
+        }
+        
+        .js .rv.on {
+            opacity: 1;
+            translate: none
+        }
+        
+        @media(max-width:46rem) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: .6rem
+            }
+            .cert {
+                grid-template-columns: 1fr;
+                gap: .7rem
+            }
+            .road {
+                grid-template-columns: 1fr;
+                border-top: 0;
+                border-left: 3px solid var(--blue)
+            }
+            .road li {
+                padding: 0 0 0 1.2rem
+            }
+            .road li::before {
+                top: .3rem;
+                left: -10px
+            }
+            .hero {
+                margin-top: 0
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            .big i {
+                animation: none
+            }
+            .js .rv {
+                opacity: 1;
+                translate: none
+            }
+        }
+        
+        .cert .tall {
+            max-height: 28rem;
+            margin: auto
+        }
+        
+        @media(max-width:46rem) {
+            .cert .tall {
+                max-height: 17rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <header class="bar">
+        <div class="w"><a class="brand" href="#">TOH<b>1</b>ROV</a><button id="mb" aria-expanded="false">Menyu</button>
+            <nav id="nv"><a href="#yutuq">Yutuqlar</a><a href="#sertifikat">Sertifikat</a><a href="#loyihalar">Loyihalar</a><a href="#men">Men
+                        haqimda</a><a href="#aloqa">Aloqa</a></nav>
+        </div>
+    </header>
+    <div class="big" aria-hidden="true"><i style="--d:0">P</i><i style="--d:1">O</i><i style="--d:2">R</i><i style="--d:3">T</i><i style="--d:4">F</i><i style="--d:5">O</i><i style="--d:6">L</i><i style="--d:7">I</i><i style="--d:8">O</i></div>
+    <header class="w hero">
+        <div>
+            <h1>Shamshod Tohirov</h1>
+            <p class="role">Junior frontend dasturchi
+            </p>
+            <p>G‘oyalarni ishlaydigan veb-saytlarga aylantiraman: HTML, CSS, JavaScript va Tailwind CSS.</p>
+            <a class="btn fill" href="#loyihalar">Loyihalarni ko‘rish</a><a class="btn" href="https://github.com/tohirovshamshod11" target="_blank" rel="noopener">GitHub profilim</a>
+        </div><img class="logo" src="logo.jpg" alt="TOH1ROV logotipi"></header>
+    <main class="w">
+        <div class="w stats">
+            <div class="box rv">
+                <div class="tag">3-o‘rin</div>Nauka 0+ festivali</div>
+            <div class="box rv">
+                <div class="tag">Yarim final</div>AI Hackathon, jamoa bilan</div>
+            <div class="box rv">
+                <div class="tag">9 kurs</div>Meta sertifikati</div>
+            <div class="box rv">
+                <div class="tag">5</div>loyiha: FARMarket va yana 4 ta</div>
+        </div>
+        <section id="yutuq">
+            <h2>Yutuqlarim</h2>
+            <div class="two">
+                <article class="box"><img src="festival.jpg" alt="Nauka 0+ festivalidagi ishtirokchilar">
+                    <div class="tag">3-o‘rin</div>
+                    <h3>Nauka 0+ xalqaro fan festivali
+                    </h3>
+                    <p>FARMarket loyiham bilan respublika bosqichida 3-o‘rinni oldim.</p>
+                </article>
+                <article class="box"><img src="hackathon.jpg" alt="National AI hackathon: Khorezm afishasi">
+                    <div class="tag">Yarim final</div>
+                    <h3>National AI Hackathon: Khorezm</h3>
+                    <p>Jamoam bilan yarim finalgacha yetib bordik. 2026-yil 17–20-sentabr.
+                    </p>
+                </article>
+            </div>
+        </section>
+        <section id="sertifikat">
+            <h2>Sertifikatlar</h2>
+            <div class="main rv cert"><img src="cert.jpg" alt="Meta Front-End Developer sertifikati">
+                <div>
+                    <h3>Meta Front-End Developer</h3>
+                    <p>Coursera, 9 kurs: JavaScript, HTML va CSS, React, UX/UI, Git va boshqalar. 2025-yil 3-dekabr.</p><a class="btn fill" href="https://coursera.org/verify/professional-cert/SI2AHZGK5FIX" target="_blank" rel="noopener">Sertifikatni
+                            tekshirish</a></div>
+            </div>
+            <div class="main rv cert"><img class="tall" src="hcert.jpg" alt="National AI Hackathon: Khorezm ishtirok sertifikati">
+                <div>
+                    <h3>National AI Hackathon: Khorezm</h3>
+                    <p>Ishtirok sertifikati. 2026-yil 17–20-sentabr, Xorazm. Jamoam bilan yarim finalgacha yetib bordik.</p>
+                </div>
+            </div>
+        </section>
+        <section id="yol">
+            <h2>Yo‘lim</h2>
+            <ol class="road">
+                <li class="rv"><b>2025, dekabr</b>
+                    <h3>Meta Front-End Developer
+                    </h3>
+                    <p>9 kursli sertifikatni tugatdim.
+                    </p>
+                </li>
+                <li class="rv"><b>2026,
+                            sentabr</b>
+                    <h3>National AI Hackathon</h3>
+                    <p>Jamoam bilan yarim finalga chiqdim.</p>
+                </li>
+                <li class="rv"><b>Festival</b>
+                    <h3>Nauka 0+</h3>
+                    <p>FARMarket bilan 3-o‘rin.</p>
+                </li>
+                <li class="rv"><b>Hozir</b>
+                    <h3>O‘sishda davom</h3>
+                    <p>React bo‘yicha bilimimni chuqurlashtiryapman.
+                    </p>
+                </li>
+            </ol>
+        </section>
+        <section id="loyihalar">
+            <h2>Loyihalar</h2>
+            <article class="main">
+                <h3>FARMarket</h3>
+                <p>O‘zbekistonda chorva, yem-xashak va agro mahsulotlari savdosiga yo‘naltirilgan onlayn platforma.</p><a class="btn fill" href="https://farmarket.shop" target="_blank" rel="noopener">farmarket.shop saytini
+                        ochish</a></article>
+            <div class="two">
+                <article class="card"><img src="novashop.jpg" alt="NovaShop (Online Shop) bosh sahifasi" loading="lazy">
+                    <h3>NovaShop (Online Shop)
+                    </h3>
+                    <p>Onlayn do‘kon va boshqaruv paneli. Kod yozishda AI yordamidan ham foydalanilgan.</p><a href="https://github.com/tohirovshamshod11/Online-shop" target="_blank" rel="noopener">NovaShop (Online
+                            Shop) kodini GitHub’da ko‘rish</a></article>
+                <article class="card"><img src="orbit.jpg" alt="Orbit Shop bosh sahifasi" loading="lazy">
+                    <h3>Orbit Shop</h3>
+                    <p>HTML, CSS va JavaScript’dagi do‘kon, Firebase bilan.</p><a href="https://github.com/tohirovshamshod11/orbit-shop" target="_blank" rel="noopener">Orbit Shop kodini
+                            GitHub’da ko‘rish</a></article>
+                <article class="card"><img src="xonatir.jpg" alt="XonAtir Parfum bosh sahifasi" loading="lazy">
+                    <h3>XonAtir Parfum</h3>
+                    <p>Atirlar do‘koni sahifasi.</p><a href="https://github.com/tohirovshamshod11/XonAtir" target="_blank" rel="noopener">XonAtir Parfum kodini
+                            GitHub’da ko‘rish</a></article>
+                <article class="card"><img src="hotel.jpg" alt="Mahdiy Hotel bosh sahifasi" loading="lazy">
+                    <h3>Mahdiy Hotel</h3>
+                    <p>Xivadagi mehmonxona uchun demo sayt.</p><a href="https://github.com/tohirovshamshod11/mahadiy-hotel" target="_blank" rel="noopener">Mahdiy Hotel kodini
+                            GitHub’da ko‘rish</a></article>
+            </div>
+            <p style="margin-top:2rem">Mashqlarim: <a href="https://github.com/tohirovshamshod11/pythone">HTML
+                        va Python</a>, <a href="https://github.com/tohirovshamshod11/Assignment-1">1-topshiriq</a>,
+                <a href="https://github.com/tohirovshamshod11/assignment2">2-topshiriq</a>,
+                <a href="https://github.com/tohirovshamshod11/assignment3">3-topshiriq</a>.</p>
+        </section>
+        <section id="men" class="two">
+            <div>
+                <h2>Men haqimda</h2>
+                <p>Maktab o‘quvchisiman va bo‘sh vaqtimda veb-dasturlashni o‘rganaman. Koddagi xatolarni topib tuzatish va mavjud loyihalarni yaxshilashni bilaman. Hozir React’ni o‘rganyapman.
+                </p>
+                <p>Maqsadim: yoshimga mos masofaviy, yarim stavkali imkoniyat orqali jamoada ishlash tajribasini oshirish.</p>
+            </div>
+            <div>
+                <h2>Ko‘nikmalar</h2>
+                <dl><dt>Frontend</dt>
+                    <dd>HTML5, CSS3, JavaScript, Tailwind CSS, React (boshlang‘ich)
+                    </dd><dt>Vositalar</dt>
+                    <dd>VS Code, Git, GitHub, ChatGPT, Claude
+                    </dd><dt>Qo‘shimcha</dt>
+                    <dd>Firebase, debugging, muammolarni tahlil qilish
+                    </dd><dt>Tillar</dt>
+                    <dd>O‘zbek (ona tili), ingliz (B2)</dd>
+                </dl>
+            </div>
+        </section>
+        <section id="aloqa">
+            <div class="main">
+                <h2>Bog‘lanish</h2>
+                <p>Loyiha yoki taklifingiz bo‘lsa, yozing.</p><a class="btn fill" href="https://t.me/toh1rovvdevv" target="_blank" rel="noopener">Telegram: @toh1rovvdevv</a> <a class="btn" href="mailto:tohirovshamshodbek01@gmail.com">tohirovshamshodbek01@gmail.com</a></div>
+        </section>
+    </main>
+    <div class="sign" aria-hidden="true">SHAMSHOD<br>TOHIROV</div>
+    <footer>Code. Create. Solve. © Shamshod Tohirov</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const mb = document.getElementById('mb'),
+            nv = document.getElementById('nv');
+        mb.onclick = () => mb.setAttribute('aria-expanded', nv.classList.toggle('open'));
+        nv.onclick = () => {
+            nv.classList.remove('open');
+            mb.setAttribute('aria-expanded', false)
+        };
+        try {
+            const r = new THREE.WebGLRenderer({
+                    canvas: document.getElementById('bg'),
+                    alpha: true,
+                    antialias: true
+                }),
+                sc = new THREE.Scene(),
+                cam = new THREE.PerspectiveCamera(50, 1, .1, 100);
+            cam.position.z = 12;
+            r.setPixelRatio(Math.min(devicePixelRatio, 2));
+            sc.add(new THREE.AmbientLight(0x335577));
+            const l = new THREE.DirectionalLight(0xffffff, 1);
+            l.position.set(3, 5, 6);
+            sc.add(l);
+            const G = [new THREE.TorusGeometry(.7, .24, 16, 48), new THREE.IcosahedronGeometry(.8), new THREE.BoxGeometry(1, 1, 1), new THREE.TorusKnotGeometry(.55, .18, 80, 12), new THREE.OctahedronGeometry(.8)];
+            const M = [...Array(10)].map((_, i) => {
+                const m = new THREE.Mesh(G[i % 5], new THREE.MeshStandardMaterial({
+                    color: i % 3 ? 0x209cf0 : 0xeef3fa,
+                    metalness: .4,
+                    roughness: .3,
+                    flatShading: true
+                }));
+                sc.add(m);
+                return m
+            });
+            let W = 0,
+                H = 0;
+            const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+            (function f(t) {
+                if (innerWidth !== W || innerHeight !== H) {
+                    W = innerWidth;
+                    H = innerHeight;
+                    r.setSize(W, H, false);
+                    cam.aspect = W / H;
+                    cam.updateProjectionMatrix()
+                }
+                const hw = 5.6 * cam.aspect,
+                    k = still ? 0 : t;
+                M.forEach((m, i) => {
+                    m.position.set((i % 2 ? 1 : -1) * hw * (.7 + (i % 3) * .12), 4.5 - i + Math.sin(k / 1400 + i) * .6, -(i % 4));
+                    m.rotation.set(k / 2500 + i, k / 3200 + i, 0);
+                    m.scale.setScalar(W < 700 ? .5 : .85)
+                });
+                r.render(sc, cam);
+                requestAnimationFrame(f)
+            })(0)
+        } catch (e) {}
+    </script>
+    <script>
+        if ('IntersectionObserver' in window) {
+            const o = new IntersectionObserver(a => a.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add('on')
+            }));
+            document.documentElement.classList.add('js');
+            document.querySelectorAll('.rv').forEach(e => o.observe(e))
+        }
+    </script>
+</body>
+
+</html>
